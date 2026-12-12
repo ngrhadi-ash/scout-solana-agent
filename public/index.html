@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scout — Solana Long-tail Research Agent</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">◎</span>
+    <div>
+      <h1>Scout</h1>
+      <p>Solana long-tail research agent · read-only</p>
+    </div>
+  </div>
+  <span id="modeBadge" class="badge">…</span>
+</header>
+
+<div id="demoBanner" class="demo-banner" hidden>
+  DEMO MODE — invented sample data, not real market data. Set <code>COINGECKO_API_KEY</code> in <code>.env</code> for live CoinGecko data.
+</div>
+
+<main class="layout">
+  <section class="panel chat-panel" aria-label="Ask Scout">
+    <div id="thread" class="thread">
+      <article class="msg agent">
+        <p class="who">Scout</p>
+        <p>I research Solana's long tail with live CoinGecko onchain data. Ask me to scout new pools, run due diligence on a token, explain a price move, or write today's brief. Every figure I cite comes from the data I fetched — watch the execution trace on the right.</p>
+      </article>
+    </div>
+    <div class="chips" id="chips">
+      <button type="button" data-q="Scout new pools with at least $5k liquidity">Scout new pools ≥ $5k liquidity</button>
+      <button type="button" data-q="Due diligence on BONK">Due diligence on BONK</button>
+      <button type="button" data-q="Why did BONK move?">Why did BONK move?</button>
+      <button type="button" data-q="Daily brief">Daily brief</button>
+      <button type="button" data-q="Ringkasan pasar hari ini">Ringkasan pasar hari ini</button>
+      <button type="button" data-q="Check my watchlist">Check my watchlist</button>
+    </div>
+    <form id="askForm" class="ask">
+      <input id="question" type="text" autocomplete="off"
+        placeholder="Ask Scout… e.g. “Cek token BONK” or “Scout new pools”" />
+      <button type="submit" id="askBtn">Ask</button>
+    </form>
+  </section>
+
+  <aside class="side">
+    <section class="panel" aria-label="Execution trace">
+      <h2>Execution trace</h2>
+      <ol id="trace" class="trace">
+        <li class="trace-empty">Tool calls will appear here, step by step.</li>
+      </ol>
+    </section>
+    <section class="panel" aria-label="Watchlist">
+      <h2>Watchlist <span class="hint">local memory</span></h2>
+      <ul id="watchlist" class="watchlist"></ul>
+      <form id="watchForm" class="watch-form">
+        <input id="watchInput" type="text" autocomplete="off" placeholder="Ticker or mint address" />
+        <button type="submit">Watch</button>
+      </form>
+      <button type="button" id="checkWatch" class="ghost">Re-check watchlist</button>
+    </section>
+    <section class="panel guardrails" aria-label="Guardrails">
+      <h2>Guardrails</h2>
+      <ul>
+        <li>Read-only: never trades, never signs.</li>
+        <li>No financial advice; figures only from cited data.</li>
+        <li>Never asks for keys or seed phrases.</li>
+        <li>Rule-based planner + tool use (no LLM claims).</li>
+      </ul>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <p>Pool &amp; token data by <strong>CoinGecko</strong> onchain API · Solana network · Scout is a research tool, not financial advice.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
