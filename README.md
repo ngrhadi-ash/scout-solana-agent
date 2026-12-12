@@ -29,7 +29,7 @@ new-pool scout passed 2 of the 20 newest pools):
 
 ![New-pool scout brief and watchlist](docs/screenshot-new-pools.png)
 
-A short demo video (79 seconds) is in [`docs/demo.mp4`](docs/demo.mp4).
+A short narrated demo video (98 seconds, English voice-over with captions) is in [`docs/demo-narrated.mp4`](docs/demo-narrated.mp4). A silent captioned version is in [`docs/demo.mp4`](docs/demo.mp4).
 
 ## What the agent can do
 
@@ -172,7 +172,7 @@ src/agent.mjs         Planner, tool registry + implementations, execution
 src/coingecko.mjs     Server-side Analyst client + payload normalisation
 src/demo-data.mjs     Invented demo pools/tokens (labelled demo mode)
 public/               Chat UI with memo, trace and watchlist panels
-docs/                 README screenshots, demo.mp4, SCREENSHOTS.md
+docs/                 README screenshots, demo-narrated.mp4, demo.mp4, SCREENSHOTS.md
                       (capture record + how to recapture)
 env.example           COINGECKO_API_KEY= (empty) + PORT
 ```
